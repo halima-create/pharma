@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediSync - Online Medicine Ordering & Tracking</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #3a86ff;
+        --primary-dark: #2667cc;
+        --secondary: #8338ec;
+        --accent: #ff006e;
+        --success: #38b000;
+        --warning: #ffbe0b;
+        --danger: #fb5607;
+        --light: #f8f9fa;
+        --dark: #212529;
+        --gray: #6c757d;
+        --light-gray: #e9ecef;
+        --border-radius: 8px;
+        --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        line-height: 1.6;
+        color: var(--dark);
+        background-color: #f5f7fb;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 24px;
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        font-weight: 500;
+        transition: var(--transition);
+      }
+
+      .btn:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--box-shadow);
+      }
+
+      .btn-secondary {
+        background-color: var(--secondary);
+      }
+
+      .btn-secondary:hover {
+        background-color: #6a2bc0;
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        border: 2px solid var(--primary);
+        color: var(--primary);
+      }
+
+      .btn-outline:hover {
+        background-color: var(--primary);
+        color: white;
+      }
+
+      /* Header & Navigation */
+      header {
+        background-color: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .logo i {
+        color: var(--secondary);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-weight: 500;
+        position: relative;
+        padding: 5px 0;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--primary);
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .auth-buttons {
+        display: flex;
+        gap: 15px;
+      }
+
+      .mobile-toggle {
+        display: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 80px 0;
+        background: linear-gradient(135deg, #f5f7fb 0%, #e3eeff 100%);
+      }
+
+      .hero-content {
+        display: flex;
+        align-items: center;
+        gap: 50px;
+      }
+
+      .hero-text {
+        flex: 1;
+      }
+
+      .hero-text h1 {
+        font-size: 3rem;
+        line-height: 1.2;
+        margin-bottom: 20px;
+        color: var(--dark);
+      }
+
+      .hero-text h1 span {
+        color: var(--primary);
+      }
+
+      .hero-text p {
+        font-size: 1.1rem;
+        color: var(--gray);
+        margin-bottom: 30px;
+      }
+
+      .hero-image {
+        flex: 1;
+        text-align: center;
+      }
+
+      .hero-image img {
+        max-width: 100%;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+      }
+
+      /* Features Section */
+      .features {
+        padding: 80px 0;
+        background-color: white;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .section-title h2 {
+        font-size: 2.5rem;
+        color: var(--dark);
+      }
+
+      .section-title p {
+        color: var(--gray);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+      }
+
+      .feature-card {
+        background-color: white;
+        padding: 30px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        text-align: center;
+        transition: var(--transition);
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .feature-icon {
+        width: 70px;
+        height: 70px;
+        background-color: rgba(58, 134, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 1.8rem;
+        color: var(--primary);
+      }
+
+      .feature-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+      }
+
+      /* Steps Section */
+      .steps {
+        padding: 80px 0;
+        background-color: #f8f9fa;
+      }
+
+      .steps-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 50px;
+      }
+
+      .step {
+        flex: 1;
+        min-width: 250px;
+        max-width: 300px;
+        text-align: center;
+        padding: 30px;
+        background-color: white;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        position: relative;
+      }
+
+      .step-number {
+        width: 50px;
+        height: 50px;
+        background-color: var(--primary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0 auto 20px;
+      }
+
+      .step h3 {
+        margin-bottom: 15px;
+      }
+
+      /* Login/Register Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 2000;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .modal-content {
+        background-color: white;
+        width: 90%;
+        max-width: 500px;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .modal-header {
+        padding: 20px 30px;
+        background-color: var(--primary);
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .modal-header h3 {
+        margin-bottom: 0;
+      }
+
+      .close-modal {
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      .modal-body {
+        padding: 30px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid var(--light-gray);
+        border-radius: var(--border-radius);
+        font-family: "Roboto", sans-serif;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+
+      .form-toggle {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .form-toggle a {
+        color: var(--primary);
+        font-weight: 500;
+      }
+
+      /* Dashboard & Medicine Search */
+      .dashboard {
+        padding: 50px 0;
+        min-height: 70vh;
+      }
+
+      .search-section {
+        background-color: white;
+        padding: 30px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        margin-bottom: 30px;
+      }
+
+      .search-bar {
+        display: flex;
+        gap: 10px;
+      }
+
+      .search-bar input {
+        flex: 1;
+        padding: 15px;
+        border: 1px solid var(--light-gray);
+        border-radius: var(--border-radius);
+      }
+
+      .results-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      .medicine-card {
+        background-color: white;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        box-shadow: var(--box-shadow);
+        transition: var(--transition);
+      }
+
+      .medicine-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .medicine-header {
+        padding: 20px;
+        background-color: rgba(58, 134, 255, 0.05);
+        border-bottom: 1px solid var(--light-gray);
+      }
+
+      .medicine-body {
+        padding: 20px;
+      }
+
+      .pharmacy-price {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px dashed var(--light-gray);
+      }
+
+      .order-btn {
+        width: 100%;
+        margin-top: 15px;
+      }
+
+      /* Price Tag Styling */
+      .price {
+        font-weight: 600;
+        color: #2e7d32;
+        font-size: 1.1rem;
+      }
+
+      .price::before {
+        content: "₹";
+        font-family: "Roboto", sans-serif;
+      }
+
+      .original-price {
+        text-decoration: line-through;
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-left: 5px;
+      }
+
+      .discount {
+        color: #e53935;
+        font-weight: 600;
+        font-size: 0.9rem;
+        background-color: rgba(229, 57, 53, 0.1);
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-left: 5px;
+      }
+
+      /* Prescription Upload */
+      .prescription-upload {
+        background-color: white;
+        padding: 30px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        margin-top: 30px;
+      }
+
+      .upload-area {
+        border: 2px dashed var(--primary);
+        border-radius: var(--border-radius);
+        padding: 40px;
+        text-align: center;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .upload-area:hover {
+        background-color: rgba(58, 134, 255, 0.05);
+      }
+
+      .upload-area i {
+        font-size: 3rem;
+        color: var(--primary);
+        margin-bottom: 15px;
+      }
+
+      /* Order Tracking */
+      .order-tracking {
+        background-color: white;
+        padding: 30px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        margin-top: 30px;
+      }
+
+      .tracking-steps {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        margin: 40px 0;
+      }
+
+      .tracking-steps::before {
+        content: "";
+        position: absolute;
+        top: 25px;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background-color: var(--light-gray);
+        z-index: 1;
+      }
+
+      .tracking-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 2;
+        position: relative;
+      }
+
+      .step-circle {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: var(--light-gray);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+        color: white;
+        font-weight: 600;
+      }
+
+      .step-circle.active {
+        background-color: var(--success);
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--dark);
+        color: white;
+        padding: 60px 0 30px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .footer-column h3 {
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+        color: white;
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+
+      .footer-links a:hover {
+        color: var(--primary);
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .social-icons a {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+      }
+
+      .social-icons a:hover {
+        background-color: var(--primary);
+        transform: translateY(-3px);
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      /* Indian Pharmacy Badges */
+      .pharmacy-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background-color: #f0f8ff;
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 992px) {
+        .hero-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .hero-text h1 {
+          font-size: 2.5rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links,
+        .auth-buttons {
+          display: none;
+        }
+
+        .mobile-toggle {
+          display: block;
+        }
+
+        .mobile-menu {
+          position: fixed;
+          top: 80px;
+          left: 0;
+          width: 100%;
+          background-color: white;
+          padding: 20px;
+          box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+          z-index: 999;
+        }
+
+        .mobile-menu.active {
+          display: flex;
+        }
+
+        .search-bar {
+          flex-direction: column;
+        }
+
+        .tracking-steps {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 30px;
+        }
+
+        .tracking-steps::before {
+          display: none;
+        }
+
+        .tracking-step {
+          flex-direction: row;
+          gap: 15px;
+          width: 100%;
+        }
+
+        .step-circle {
+          margin-bottom: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header & Navigation -->
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <div class="logo">
+            <i class="fas fa-heartbeat"></i>
+            <span>MediSync</span>
+          </div>
+          <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#search" id="nav-search">Search Medicine</a></li>
+            <li>
+              <a href="#prescriptions" id="nav-prescriptions"
+                >My Prescriptions</a
+              >
+            </li>
+            <li><a href="#orders" id="nav-orders">My Orders</a></li>
+          </ul>
+          <div class="auth-buttons">
+            <button class="btn btn-outline" id="login-btn">Login</button>
+            <button class="btn" id="register-btn">Register</button>
+          </div>
+          <div class="mobile-toggle" id="mobile-toggle">
+            <i class="fas fa-bars"></i>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#search" id="mobile-search">Search Medicine</a>
+      <a href="#prescriptions" id="mobile-prescriptions">My Prescriptions</a>
+      <a href="#orders" id="mobile-orders">My Orders</a>
+      <div class="auth-buttons mobile-auth">
+        <button class="btn btn-outline" id="mobile-login-btn">Login</button>
+        <button class="btn" id="mobile-register-btn">Register</button>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>Your Health, <span>Simplified</span></h1>
+            <p>
+              MediSync connects you with local pharmacies across India for easy
+              medicine ordering, price comparison, and home delivery. Upload
+              prescriptions, compare prices in ₹, and track your orders all in
+              one place.
+            </p>
+            <div class="hero-buttons">
+              <button class="btn" id="hero-search-btn">Search Medicine</button>
+              <button class="btn btn-outline" id="hero-upload-btn">
+                Upload Prescription
+              </button>
+            </div>
+          </div>
+          <div class="hero-image">
+            <img
+              src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+              alt="Medicines and pharmacy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+      <div class="container">
+        <div class="section-title">
+          <h2>Why Choose MediSync?</h2>
+          <p>
+            We provide a comprehensive solution for all your medical needs,
+            connecting you with trusted local pharmacies across India.
+          </p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-search"></i>
+            </div>
+            <h3>Medicine Search</h3>
+            <p>
+              Quickly search for medicines from multiple pharmacies with
+              detailed information and availability.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-rupee-sign"></i>
+            </div>
+            <h3>Price Comparison (₹)</h3>
+            <p>
+              Compare prices in Indian Rupees from different pharmacies to get
+              the best deal for your medicines.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-shopping-cart"></i>
+            </div>
+            <h3>Online Ordering</h3>
+            <p>
+              Order medicines online with just a few clicks and get them
+              delivered to your doorstep.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-file-prescription"></i>
+            </div>
+            <h3>Digital Prescriptions</h3>
+            <p>
+              Store and manage your prescriptions digitally for easy access and
+              reordering.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-truck"></i>
+            </div>
+            <h3>Fast Delivery</h3>
+            <p>
+              Get your medicines delivered quickly with real-time tracking and
+              notifications.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <h3>Local Pharmacies</h3>
+            <p>
+              Connect with trusted local pharmacies in your city for reliable
+              service.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section class="steps" id="how-it-works">
+      <div class="container">
+        <div class="section-title">
+          <h2>How MediSync Works</h2>
+          <p>
+            Follow these simple steps to get your medicines delivered to your
+            home
+          </p>
+        </div>
+        <div class="steps-container">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>Login / Register</h3>
+            <p>Create an account or login to access the MediSync platform.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>Search Medicine</h3>
+            <p>Search for the required medicine in our extensive database.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>Compare Prices (₹)</h3>
+            <p>
+              Compare prices in Indian Rupees from different pharmacies to find
+              the best deal.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <h3>Place Order</h3>
+            <p>Select your preferred pharmacy and place your order online.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">5</div>
+            <h3>Delivery & Tracking</h3>
+            <p>
+              Track your order in real-time and receive notifications about
+              delivery.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard (Initially Hidden) -->
+    <section class="dashboard" id="dashboard" style="display: none">
+      <div class="container">
+        <!-- Search Medicine Section -->
+        <div id="search-section" style="display: none">
+          <h2>Search Medicine</h2>
+          <div class="search-section">
+            <div class="search-bar">
+              <input
+                type="text"
+                id="medicine-search"
+                placeholder="Enter medicine name (e.g., Paracetamol, Amoxicillin, Dolo 650)"
+              />
+              <button class="btn" id="search-btn">Search</button>
+            </div>
+            <div
+              style="
+                margin-top: 15px;
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+              "
+            >
+              <span class="pharmacy-badge"
+                ><i class="fas fa-pills"></i> Allopathic</span
+              >
+              <span class="pharmacy-badge"
+                ><i class="fas fa-leaf"></i> Ayurvedic</span
+              >
+              <span class="pharmacy-badge"
+                ><i class="fas fa-capsules"></i> Generic</span
+              >
+              <span class="pharmacy-badge"
+                ><i class="fas fa-prescription-bottle"></i> Prescription</span
+              >
+            </div>
+          </div>
+          <div class="results-section" id="medicine-results">
+            <!-- Results will be populated by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Prescriptions Section -->
+        <div id="prescriptions-section" style="display: none">
+          <h2>My Prescriptions</h2>
+          <div class="prescription-upload">
+            <div class="upload-area" id="upload-area">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <h3>Upload Prescription</h3>
+              <p>
+                Drag and drop your prescription file here, or click to browse
+              </p>
+              <p
+                style="font-size: 0.9rem; color: var(--gray); margin-top: 10px"
+              >
+                Supported formats: JPG, PNG, PDF (Max 5MB)
+              </p>
+              <input
+                type="file"
+                id="prescription-file"
+                accept="image/*,.pdf"
+                style="display: none"
+              />
+            </div>
+            <div id="prescriptions-list" style="margin-top: 30px">
+              <h3>Recent Prescriptions</h3>
+              <div id="prescriptions-container">
+                <!-- Prescriptions will be populated by JavaScript -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orders Section -->
+        <div id="orders-section" style="display: none">
+          <h2>My Orders</h2>
+          <div class="order-tracking">
+            <div id="orders-list">
+              <!-- Orders will be populated by JavaScript -->
+            </div>
+            <div id="tracking-container" style="display: none">
+              <h3>Order Tracking</h3>
+              <div class="tracking-steps">
+                <div class="tracking-step">
+                  <div class="step-circle active">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <span>Order Placed</span>
+                </div>
+                <div class="tracking-step">
+                  <div class="step-circle active">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <span>Processing</span>
+                </div>
+                <div class="tracking-step">
+                  <div class="step-circle" id="step-3">
+                    <i class="fas fa-box"></i>
+                  </div>
+                  <span>Dispatched</span>
+                </div>
+                <div class="tracking-step">
+                  <div class="step-circle" id="step-4">
+                    <i class="fas fa-truck"></i>
+                  </div>
+                  <span>Out for Delivery</span>
+                </div>
+                <div class="tracking-step">
+                  <div class="step-circle" id="step-5">
+                    <i class="fas fa-home"></i>
+                  </div>
+                  <span>Delivered</span>
+                </div>
+              </div>
+              <div id="tracking-details">
+                <!-- Tracking details will be populated by JavaScript -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Login to MediSync</h3>
+          <span class="close-modal" id="close-login">&times;</span>
+        </div>
+        <div class="modal-body">
+          <form id="login-form">
+            <div class="form-group">
+              <label for="login-email">Email or Phone Number</label>
+              <input
+                type="text"
+                id="login-email"
+                placeholder="Enter your email or phone"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input
+                type="password"
+                id="login-password"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+            <button type="submit" class="btn" style="width: 100%">Login</button>
+          </form>
+          <div class="form-toggle">
+            <p>
+              Don't have an account?
+              <a href="#" id="show-register">Register here</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="register-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Create an Account</h3>
+          <span class="close-modal" id="close-register">&times;</span>
+        </div>
+        <div class="modal-body">
+          <form id="register-form">
+            <div class="form-group">
+              <label for="register-name">Full Name</label>
+              <input
+                type="text"
+                id="register-name"
+                placeholder="Enter your full name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="register-email">Email Address</label>
+              <input
+                type="email"
+                id="register-email"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="register-phone">Phone Number</label>
+              <input
+                type="tel"
+                id="register-phone"
+                placeholder="Enter your 10-digit phone number"
+                pattern="[0-9]{10}"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="register-password">Password</label>
+              <input
+                type="password"
+                id="register-password"
+                placeholder="Create a password (min. 6 characters)"
+                minlength="6"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="register-address">Delivery Address</label>
+              <textarea
+                id="register-address"
+                placeholder="Enter your complete delivery address"
+                rows="3"
+              ></textarea>
+            </div>
+            <button type="submit" class="btn" style="width: 100%">
+              Create Account
+            </button>
+          </form>
+          <div class="form-toggle">
+            <p>
+              Already have an account?
+              <a href="#" id="show-login">Login here</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>MediSync</h3>
+            <p>
+              Your trusted partner for online medicine ordering and prescription
+              management. Connecting you with local pharmacies across India for
+              a seamless healthcare experience.
+            </p>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#how-it-works">How It Works</a></li>
+              <li><a href="#search">Search Medicine</a></li>
+              <li><a href="#prescriptions">My Prescriptions</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Contact Us</h3>
+            <ul class="footer-links">
+              <li>
+                <i class="fas fa-map-marker-alt"></i> 123 Health Street, Mumbai,
+                MH 400001
+              </li>
+              <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+              <li><i class="fas fa-envelope"></i> support@medisync.in</li>
+              <li><i class="fas fa-clock"></i> 24x7 Customer Support</li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Accepted Payment Methods</h3>
+            <div
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-top: 15px;
+              "
+            >
+              <span
+                style="
+                  background-color: white;
+                  color: #126bc5;
+                  padding: 5px 10px;
+                  border-radius: 4px;
+                  font-weight: 600;
+                "
+                >UPI</span
+              >
+              <span
+                style="
+                  background-color: white;
+                  color: #ff6b6b;
+                  padding: 5px 10px;
+                  border-radius: 4px;
+                  font-weight: 600;
+                "
+                >Credit Card</span
+              >
+              <span
+                style="
+                  background-color: white;
+                  color: #2e7d32;
+                  padding: 5px 10px;
+                  border-radius: 4px;
+                  font-weight: 600;
+                "
+                >Debit Card</span
+              >
+              <span
+                style="
+                  background-color: white;
+                  color: #ff9800;
+                  padding: 5px 10px;
+                  border-radius: 4px;
+                  font-weight: 600;
+                "
+                >Net Banking</span
+              >
+              <span
+                style="
+                  background-color: white;
+                  color: #9c27b0;
+                  padding: 5px 10px;
+                  border-radius: 4px;
+                  font-weight: 600;
+                "
+                >Cash on Delivery</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>
+            &copy; 2023 MediSync. All rights reserved. | Partnered with 5000+
+            pharmacies across India
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // DOM Elements
+      const loginBtn = document.getElementById("login-btn");
+      const registerBtn = document.getElementById("register-btn");
+      const loginModal = document.getElementById("login-modal");
+      const registerModal = document.getElementById("register-modal");
+      const closeLogin = document.getElementById("close-login");
+      const closeRegister = document.getElementById("close-register");
+      const showRegister = document.getElementById("show-register");
+      const showLogin = document.getElementById("show-login");
+      const mobileToggle = document.getElementById("mobile-toggle");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const heroSearchBtn = document.getElementById("hero-search-btn");
+      const heroUploadBtn = document.getElementById("hero-upload-btn");
+      const navSearch = document.getElementById("nav-search");
+      const navPrescriptions = document.getElementById("nav-prescriptions");
+      const navOrders = document.getElementById("nav-orders");
+      const dashboard = document.getElementById("dashboard");
+      const searchSection = document.getElementById("search-section");
+      const prescriptionsSection = document.getElementById(
+        "prescriptions-section"
+      );
+      const ordersSection = document.getElementById("orders-section");
+      const medicineSearch = document.getElementById("medicine-search");
+      const searchBtn = document.getElementById("search-btn");
+      const medicineResults = document.getElementById("medicine-results");
+      const uploadArea = document.getElementById("upload-area");
+      const prescriptionFile = document.getElementById("prescription-file");
+      const prescriptionsContainer = document.getElementById(
+        "prescriptions-container"
+      );
+      const ordersList = document.getElementById("orders-list");
+      const trackingContainer = document.getElementById("tracking-container");
+
+      // Mobile button references
+      const mobileSearch = document.getElementById("mobile-search");
+      const mobilePrescriptions = document.getElementById(
+        "mobile-prescriptions"
+      );
+      const mobileOrders = document.getElementById("mobile-orders");
+      const mobileLoginBtn = document.getElementById("mobile-login-btn");
+      const mobileRegisterBtn = document.getElementById("mobile-register-btn");
+
+      // Current user state
+      let currentUser = null;
+      let isLoggedIn = false;
+
+      // Indian Medicines Database (with realistic Indian prices in ₹)
+      const medicines = [
+        {
+          id: 1,
+          name: "Paracetamol 500mg",
+          description: "Pain reliever and fever reducer",
+          category: "Pain Relief",
+          type: "Allopathic",
+        },
+        {
+          id: 2,
+          name: "Dolo 650",
+          description: "Paracetamol 650mg for fever and pain",
+          category: "Pain Relief",
+          type: "Allopathic",
+        },
+        {
+          id: 3,
+          name: "Amoxicillin 250mg",
+          description: "Antibiotic for bacterial infections",
+          category: "Antibiotics",
+          type: "Prescription",
+        },
+        {
+          id: 4,
+          name: "Cetirizine 10mg",
+          description: "Antihistamine for allergies",
+          category: "Allergy",
+          type: "Allopathic",
+        },
+        {
+          id: 5,
+          name: "Azithromycin 250mg",
+          description: "Antibiotic for infections",
+          category: "Antibiotics",
+          type: "Prescription",
+        },
+        {
+          id: 6,
+          name: "Metformin 500mg",
+          description: "Diabetes medication",
+          category: "Diabetes",
+          type: "Prescription",
+        },
+        {
+          id: 7,
+          name: "Ascoril LS Syrup",
+          description: "Cough syrup for dry cough",
+          category: "Cough & Cold",
+          type: "Allopathic",
+        },
+        {
+          id: 8,
+          name: "Liv 52",
+          description: "Liver tonic and detoxifier",
+          category: "Ayurvedic",
+          type: "Ayurvedic",
+        },
+        {
+          id: 9,
+          name: "Digene",
+          description: "Antacid for acidity and indigestion",
+          category: "Digestive",
+          type: "Allopathic",
+        },
+        {
+          id: 10,
+          name: "Becosules Capsule",
+          description: "Multivitamin and mineral supplement",
+          category: "Vitamins",
+          type: "Allopathic",
+        },
+      ];
+
+      // Indian Pharmacies with realistic Indian names
+      const pharmacies = [
+        {
+          id: 1,
+          name: "Apollo Pharmacy",
+          rating: 4.5,
+          deliveryTime: "30-45 mins",
+          city: "Mumbai",
+        },
+        {
+          id: 2,
+          name: "MedPlus",
+          rating: 4.3,
+          deliveryTime: "45-60 mins",
+          city: "Delhi",
+        },
+        {
+          id: 3,
+          name: "Wellness Forever",
+          rating: 4.4,
+          deliveryTime: "40-55 mins",
+          city: "Bangalore",
+        },
+        {
+          id: 4,
+          name: "Netmeds",
+          rating: 4.6,
+          deliveryTime: "60-90 mins",
+          city: "Chennai",
+        },
+        {
+          id: 5,
+          name: "1mg",
+          rating: 4.5,
+          deliveryTime: "45-75 mins",
+          city: "Hyderabad",
+        },
+        {
+          id: 6,
+          name: "Local Medical Store",
+          rating: 4.2,
+          deliveryTime: "20-35 mins",
+          city: "Kolkata",
+        },
+      ];
+
+      // Sample prescription data
+      let prescriptions = [
+        {
+          id: 1,
+          name: "Prescription for Fever",
+          date: "2023-10-15",
+          doctor: "Dr. Sharma",
+        },
+        {
+          id: 2,
+          name: "Allergy Medication",
+          date: "2023-10-10",
+          doctor: "Dr. Patel",
+        },
+      ];
+
+      // Sample order data with Indian prices
+      let orders = [
+        {
+          id: 1,
+          medicine: "Paracetamol 500mg",
+          pharmacy: "Apollo Pharmacy",
+          date: "2023-10-20",
+          status: "Dispatched",
+          price: "₹25",
+          quantity: "10 tablets",
+        },
+        {
+          id: 2,
+          medicine: "Dolo 650",
+          pharmacy: "MedPlus",
+          date: "2023-10-18",
+          status: "Delivered",
+          price: "₹35",
+          quantity: "15 tablets",
+        },
+        {
+          id: 3,
+          medicine: "Liv 52",
+          pharmacy: "Wellness Forever",
+          date: "2023-10-12",
+          status: "Delivered",
+          price: "₹180",
+          quantity: "60 tablets",
+        },
+      ];
+
+      // Event Listeners
+      loginBtn.addEventListener("click", () => openModal("login"));
+      registerBtn.addEventListener("click", () => openModal("register"));
+      closeLogin.addEventListener("click", () => closeModal("login"));
+      closeRegister.addEventListener("click", () => closeModal("register"));
+      showRegister.addEventListener("click", (e) => {
+        e.preventDefault();
+        closeModal("login");
+        openModal("register");
+      });
+      showLogin.addEventListener("click", (e) => {
+        e.preventDefault();
+        closeModal("register");
+        openModal("login");
+      });
+      mobileToggle.addEventListener("click", toggleMobileMenu);
+      heroSearchBtn.addEventListener("click", () => showSection("search"));
+      heroUploadBtn.addEventListener("click", () =>
+        showSection("prescriptions")
+      );
+      navSearch.addEventListener("click", (e) => {
+        e.preventDefault();
+        showSection("search");
+      });
+      navPrescriptions.addEventListener("click", (e) => {
+        e.preventDefault();
+        showSection("prescriptions");
+      });
+      navOrders.addEventListener("click", (e) => {
+        e.preventDefault();
+        showSection("orders");
+      });
+      searchBtn.addEventListener("click", performSearch);
+      medicineSearch.addEventListener("keyup", (e) => {
+        if (e.key === "Enter") performSearch();
+      });
+      uploadArea.addEventListener("click", () => prescriptionFile.click());
+      prescriptionFile.addEventListener("change", handlePrescriptionUpload);
+
+      // Mobile event listeners
+      mobileSearch.addEventListener("click", (e) => {
+        e.preventDefault();
+        showSection("search");
+        closeMobileMenu();
+      });
+      mobilePrescriptions.addEventListener("click", (e) => {
+        e.preventDefault();
+        showSection("prescriptions");
+        closeMobileMenu();
+      });
+      mobileOrders.addEventListener("click", (e) => {
+        e.preventDefault();
+        showSection("orders");
+        closeMobileMenu();
+      });
+      mobileLoginBtn.addEventListener("click", () => {
+        openModal("login");
+        closeMobileMenu();
+      });
+      mobileRegisterBtn.addEventListener("click", () => {
+        openModal("register");
+        closeMobileMenu();
+      });
+
+      // Form submissions
+      document
+        .getElementById("login-form")
+        .addEventListener("submit", handleLogin);
+      document
+        .getElementById("register-form")
+        .addEventListener("submit", handleRegister);
+
+      // Modal Functions
+      function openModal(modalType) {
+        if (modalType === "login") {
+          loginModal.style.display = "flex";
+        } else if (modalType === "register") {
+          registerModal.style.display = "flex";
+        }
+      }
+
+      function closeModal(modalType) {
+        if (modalType === "login") {
+          loginModal.style.display = "none";
+        } else if (modalType === "register") {
+          registerModal.style.display = "none";
+        }
+      }
+
+      // Close modal when clicking outside
+      window.addEventListener("click", (e) => {
+        if (e.target === loginModal) {
+          closeModal("login");
+        }
+        if (e.target === registerModal) {
+          closeModal("register");
+        }
+      });
+
+      // Mobile Menu Functions
+      function toggleMobileMenu() {
+        mobileMenu.classList.toggle("active");
+        mobileToggle.innerHTML = mobileMenu.classList.contains("active")
+          ? '<i class="fas fa-times"></i>'
+          : '<i class="fas fa-bars"></i>';
+      }
+
+      function closeMobileMenu() {
+        mobileMenu.classList.remove("active");
+        mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+      }
+
+      // Show Dashboard Section
+      function showSection(section) {
+        // Check if user is logged in
+        if (!isLoggedIn) {
+          alert("Please login to access this feature");
+          openModal("login");
+          return;
+        }
+
+        // Show dashboard
+        dashboard.style.display = "block";
+
+        // Hide all sections
+        searchSection.style.display = "none";
+        prescriptionsSection.style.display = "none";
+        ordersSection.style.display = "none";
+
+        // Show requested section
+        if (section === "search") {
+          searchSection.style.display = "block";
+          // Scroll to dashboard
+          dashboard.scrollIntoView({ behavior: "smooth" });
+        } else if (section === "prescriptions") {
+          prescriptionsSection.style.display = "block";
+          renderPrescriptions();
+          dashboard.scrollIntoView({ behavior: "smooth" });
+        } else if (section === "orders") {
+          ordersSection.style.display = "block";
+          renderOrders();
+          dashboard.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+
+      // Handle Login
+      function handleLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value;
+        const password = document.getElementById("login-password").value;
+
+        // Simple validation
+        if (email && password) {
+          // In a real app, this would be an API call
+          currentUser = {
+            name: "Rahul Sharma",
+            email: email,
+            phone: "9876543210",
+          };
+          isLoggedIn = true;
+
+          // Update UI for logged in state
+          document.querySelector(".auth-buttons").innerHTML = `
+                    <span style="margin-right: 15px; font-weight: 500;">Hi, ${
+                      currentUser.name.split(" ")[0]
+                    }</span>
+                    <button class="btn btn-outline" id="logout-btn">Logout</button>
+                `;
+
+          // Add logout event listener
+          document
+            .getElementById("logout-btn")
+            .addEventListener("click", handleLogout);
+
+          // Close modal
+          closeModal("login");
+
+          // Show success message
+          alert("Login successful! You can now access all features.");
+
+          // Reset form
+          document.getElementById("login-form").reset();
+        } else {
+          alert("Please fill in all fields");
+        }
+      }
+
+      // Handle Register
+      function handleRegister(e) {
+        e.preventDefault();
+        const name = document.getElementById("register-name").value;
+        const email = document.getElementById("register-email").value;
+        const password = document.getElementById("register-password").value;
+        const phone = document.getElementById("register-phone").value;
+        const address = document.getElementById("register-address").value;
+
+        // Simple validation
+        if (name && email && password && phone) {
+          // In a real app, this would be an API call
+          currentUser = {
+            name: name,
+            email: email,
+            phone: phone,
+            address: address,
+          };
+          isLoggedIn = true;
+
+          // Update UI for logged in state
+          document.querySelector(".auth-buttons").innerHTML = `
+                    <span style="margin-right: 15px; font-weight: 500;">Hi, ${
+                      currentUser.name.split(" ")[0]
+                    }</span>
+                    <button class="btn btn-outline" id="logout-btn">Logout</button>
+                `;
+
+          // Add logout event listener
+          document
+            .getElementById("logout-btn")
+            .addEventListener("click", handleLogout);
+
+          // Close modal
+          closeModal("register");
+
+          // Show success message
+          alert("Registration successful! You are now logged in.");
+
+          // Reset form
+          document.getElementById("register-form").reset();
+        } else {
+          alert("Please fill in all required fields");
+        }
+      }
+
+      // Handle Logout
+      function handleLogout() {
+        currentUser = null;
+        isLoggedIn = false;
+
+        // Reset UI
+        document.querySelector(".auth-buttons").innerHTML = `
+                <button class="btn btn-outline" id="login-btn">Login</button>
+                <button class="btn" id="register-btn">Register</button>
+            `;
+
+        // Re-add event listeners
+        document
+          .getElementById("login-btn")
+          .addEventListener("click", () => openModal("login"));
+        document
+          .getElementById("register-btn")
+          .addEventListener("click", () => openModal("register"));
+
+        // Hide dashboard
+        dashboard.style.display = "none";
+
+        alert("You have been logged out.");
+      }
+
+      // Search Medicine
+      function performSearch() {
+        const query = medicineSearch.value.toLowerCase().trim();
+
+        if (!query) {
+          alert("Please enter a medicine name to search");
+          return;
+        }
+
+        // Filter medicines based on query
+        const filteredMedicines = medicines.filter(
+          (med) =>
+            med.name.toLowerCase().includes(query) ||
+            med.description.toLowerCase().includes(query) ||
+            med.category.toLowerCase().includes(query)
+        );
+
+        // Display results
+        renderMedicineResults(filteredMedicines);
+      }
+
+      // Render Medicine Results with Indian Prices
+      function renderMedicineResults(medicinesList) {
+        if (medicinesList.length === 0) {
+          medicineResults.innerHTML = `
+                    <div style="text-align: center; padding: 40px; background-color: white; border-radius: var(--border-radius);">
+                        <i class="fas fa-search" style="font-size: 3rem; color: var(--gray); margin-bottom: 20px;"></i>
+                        <h3>No medicines found</h3>
+                        <p>Try searching with a different keyword</p>
+                    </div>
+                `;
+          return;
+        }
+
+        let resultsHTML = "";
+
+        medicinesList.forEach((medicine) => {
+          // Generate realistic Indian prices for each pharmacy
+          let pharmacyPricesHTML = "";
+
+          // Get 3-4 random pharmacies for this medicine
+          const randomPharmacies = [...pharmacies]
+            .sort(() => 0.5 - Math.random())
+            .slice(0, Math.floor(Math.random() * 2) + 3);
+
+          randomPharmacies.forEach((pharmacy) => {
+            // Generate realistic Indian prices based on medicine type
+            let basePrice = 0;
+
+            if (
+              medicine.name.includes("Paracetamol") ||
+              medicine.name.includes("Dolo")
+            ) {
+              basePrice = 20 + Math.random() * 30;
+            } else if (
+              medicine.name.includes("Amoxicillin") ||
+              medicine.name.includes("Azithromycin")
+            ) {
+              basePrice = 80 + Math.random() * 120;
+            } else if (medicine.name.includes("Liv")) {
+              basePrice = 150 + Math.random() * 100;
+            } else if (medicine.category === "Ayurvedic") {
+              basePrice = 100 + Math.random() * 200;
+            } else {
+              basePrice = 50 + Math.random() * 150;
+            }
+
+            const price = Math.round(basePrice);
+            const originalPrice = Math.round(
+              price * (1.1 + Math.random() * 0.3)
+            ); // 10-40% higher original price
+            const discount = Math.round(
+              ((originalPrice - price) / originalPrice) * 100
+            );
+
+            pharmacyPricesHTML += `
+                        <div class="pharmacy-price">
+                            <div>
+                                <strong>${pharmacy.name}</strong>
+                                <div style="font-size: 0.9rem; color: var(--gray);">
+                                    <i class="fas fa-star" style="color: var(--warning);"></i> ${pharmacy.rating} • 
+                                    <i class="fas fa-clock"></i> ${pharmacy.deliveryTime} •
+                                    <i class="fas fa-map-marker-alt"></i> ${pharmacy.city}
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div class="price">${price}</div>
+                                <div>
+                                    <span class="original-price">₹${originalPrice}</span>
+                                    <span class="discount">${discount}% OFF</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+          });
+
+          // Add medicine type badge
+          let typeBadge = "";
+          if (medicine.type === "Ayurvedic") {
+            typeBadge =
+              '<span class="pharmacy-badge"><i class="fas fa-leaf"></i> Ayurvedic</span>';
+          } else if (medicine.type === "Prescription") {
+            typeBadge =
+              '<span class="pharmacy-badge"><i class="fas fa-prescription-bottle"></i> Prescription Required</span>';
+          } else if (medicine.type === "Allopathic") {
+            typeBadge =
+              '<span class="pharmacy-badge"><i class="fas fa-pills"></i> Allopathic</span>';
+          }
+
+          resultsHTML += `
+                    <div class="medicine-card">
+                        <div class="medicine-header">
+                            <h3>${medicine.name}</h3>
+                            <p>${medicine.description}</p>
+                            <div style="margin-top: 10px;">
+                                <span style="display: inline-block; background-color: rgba(58, 134, 255, 0.1); color: var(--primary); padding: 5px 10px; border-radius: 20px; font-size: 0.9rem;">${medicine.category}</span>
+                                ${typeBadge}
+                            </div>
+                        </div>
+                        <div class="medicine-body">
+                            <h4>Available at pharmacies:</h4>
+                            ${pharmacyPricesHTML}
+                            <button class="btn order-btn" data-medicine="${medicine.name}">Place Order</button>
+                        </div>
+                    </div>
+                `;
+        });
+
+        medicineResults.innerHTML = resultsHTML;
+
+        // Add event listeners to order buttons
+        document.querySelectorAll(".order-btn").forEach((button) => {
+          button.addEventListener("click", function () {
+            const medicineName = this.getAttribute("data-medicine");
+            placeOrder(medicineName);
+          });
+        });
+      }
+
+      // Place Order
+      function placeOrder(medicineName) {
+        if (!isLoggedIn) {
+          alert("Please login to place an order");
+          openModal("login");
+          return;
+        }
+
+        // Generate a random pharmacy
+        const randomPharmacy =
+          pharmacies[Math.floor(Math.random() * pharmacies.length)];
+
+        // Generate realistic price based on medicine name
+        let price = 0;
+        if (
+          medicineName.includes("Paracetamol") ||
+          medicineName.includes("Dolo")
+        ) {
+          price = Math.round(20 + Math.random() * 30);
+        } else if (
+          medicineName.includes("Amoxicillin") ||
+          medicineName.includes("Azithromycin")
+        ) {
+          price = Math.round(80 + Math.random() * 120);
+        } else if (medicineName.includes("Liv")) {
+          price = Math.round(150 + Math.random() * 100);
+        } else {
+          price = Math.round(50 + Math.random() * 150);
+        }
+
+        // Create new order
+        const newOrder = {
+          id: orders.length + 1,
+          medicine: medicineName,
+          pharmacy: randomPharmacy.name,
+          date: new Date().toISOString().split("T")[0],
+          status: "Order Placed",
+          price: `₹${price}`,
+          quantity: "10 tablets",
+        };
+
+        orders.unshift(newOrder);
+
+        // Show success message
+        alert(
+          `Order placed successfully for ${medicineName} from ${randomPharmacy.name}. Total: ₹${price}`
+        );
+
+        // Show orders section
+        showSection("orders");
+      }
+
+      // Handle Prescription Upload
+      function handlePrescriptionUpload(e) {
+        const file = e.target.files[0];
+
+        if (!file) return;
+
+        // Check file type
+        const validTypes = [
+          "image/jpeg",
+          "image/png",
+          "image/jpg",
+          "application/pdf",
+        ];
+        if (!validTypes.includes(file.type)) {
+          alert("Please upload an image (JPEG, PNG, JPG) or PDF file");
+          return;
+        }
+
+        // Check file size (max 5MB)
+        if (file.size > 5 * 1024 * 1024) {
+          alert("File size too large. Maximum size is 5MB");
+          return;
+        }
+
+        // Create a new prescription entry
+        const newPrescription = {
+          id: prescriptions.length + 1,
+          name: file.name,
+          date: new Date().toISOString().split("T")[0],
+          doctor: "Uploaded by user",
+        };
+
+        prescriptions.unshift(newPrescription);
+
+        // Update UI
+        renderPrescriptions();
+
+        // Show success message
+        alert(
+          "Prescription uploaded successfully! You can now use it to order medicines."
+        );
+
+        // Reset file input
+        prescriptionFile.value = "";
+      }
+
+      // Render Prescriptions
+      function renderPrescriptions() {
+        if (prescriptions.length === 0) {
+          prescriptionsContainer.innerHTML = `
+                    <div style="text-align: center; padding: 30px; background-color: var(--light-gray); border-radius: var(--border-radius);">
+                        <i class="fas fa-file-prescription" style="font-size: 2rem; color: var(--gray); margin-bottom: 15px;"></i>
+                        <p>No prescriptions uploaded yet</p>
+                        <p style="font-size: 0.9rem; color: var(--gray);">Upload your first prescription to order medicines easily</p>
+                    </div>
+                `;
+          return;
+        }
+
+        let prescriptionsHTML = "";
+
+        prescriptions.forEach((prescription) => {
+          prescriptionsHTML += `
+                    <div style="background-color: white; padding: 20px; border-radius: var(--border-radius); margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                        <div>
+                            <h4 style="margin-bottom: 5px;">${prescription.name}</h4>
+                            <p style="color: var(--gray); font-size: 0.9rem;">
+                                <i class="far fa-calendar"></i> ${prescription.date} • 
+                                <i class="fas fa-user-md"></i> ${prescription.doctor}
+                            </p>
+                        </div>
+                        <div>
+                            <button class="btn" style="padding: 8px 15px; font-size: 0.9rem;" onclick="usePrescription(${prescription.id})">Use This Prescription</button>
+                        </div>
+                    </div>
+                `;
+        });
+
+        prescriptionsContainer.innerHTML = prescriptionsHTML;
+      }
+
+      // Use Prescription
+      function usePrescription(prescriptionId) {
+        const prescription = prescriptions.find((p) => p.id === prescriptionId);
+        if (!prescription) return;
+
+        alert(
+          `Using prescription: ${prescription.name}\n\nYou can now search for medicines based on this prescription.`
+        );
+        showSection("search");
+      }
+
+      // Render Orders
+      function renderOrders() {
+        if (orders.length === 0) {
+          ordersList.innerHTML = `
+                    <div style="text-align: center; padding: 40px; background-color: white; border-radius: var(--border-radius);">
+                        <i class="fas fa-shopping-bag" style="font-size: 3rem; color: var(--gray); margin-bottom: 20px;"></i>
+                        <h3>No orders yet</h3>
+                        <p>Place your first order to see it here</p>
+                        <button class="btn" onclick="showSection('search')" style="margin-top: 15px;">Browse Medicines</button>
+                    </div>
+                `;
+          trackingContainer.style.display = "none";
+          return;
+        }
+
+        let ordersHTML = `
+                <h3>Recent Orders</h3>
+                <div style="display: grid; gap: 15px; margin-bottom: 30px;">
+            `;
+
+        orders.forEach((order) => {
+          let statusColor = "var(--gray)";
+          let statusIcon = "fas fa-clock";
+
+          if (order.status === "Delivered") {
+            statusColor = "var(--success)";
+            statusIcon = "fas fa-check-circle";
+          } else if (order.status === "Dispatched") {
+            statusColor = "var(--primary)";
+            statusIcon = "fas fa-shipping-fast";
+          } else if (order.status === "Order Placed") {
+            statusColor = "var(--warning)";
+            statusIcon = "fas fa-box";
+          } else if (order.status === "Out for Delivery") {
+            statusColor = "var(--accent)";
+            statusIcon = "fas fa-truck";
+          }
+
+          ordersHTML += `
+                    <div style="background-color: white; padding: 20px; border-radius: var(--border-radius); display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                        <div>
+                            <h4 style="margin-bottom: 5px;">${order.medicine}</h4>
+                            <p style="color: var(--gray); font-size: 0.9rem;">
+                                <i class="fas fa-store"></i> ${order.pharmacy} • 
+                                <i class="far fa-calendar"></i> ${order.date} •
+                                <i class="fas fa-cube"></i> ${order.quantity}
+                            </p>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-weight: 600; font-size: 1.2rem; margin-bottom: 5px;">${order.price}</div>
+                            <div style="color: ${statusColor}; font-weight: 500;">
+                                <i class="${statusIcon}" style="font-size: 0.8rem;"></i> ${order.status}
+                            </div>
+                            <button class="btn" style="padding: 5px 15px; font-size: 0.8rem; margin-top: 10px;" onclick="trackOrder(${order.id})">Track Order</button>
+                        </div>
+                    </div>
+                `;
+        });
+
+        ordersHTML += `</div>`;
+        ordersList.innerHTML = ordersHTML;
+      }
+
+      // Track Order
+      function trackOrder(orderId) {
+        const order = orders.find((o) => o.id === orderId);
+        if (!order) return;
+
+        // Show tracking container
+        trackingContainer.style.display = "block";
+
+        // Update tracking steps based on order status
+        const step3 = document.getElementById("step-3");
+        const step4 = document.getElementById("step-4");
+        const step5 = document.getElementById("step-5");
+
+        // Reset all steps
+        step3.classList.remove("active");
+        step4.classList.remove("active");
+        step5.classList.remove("active");
+
+        // Activate steps based on status
+        if (order.status === "Order Placed") {
+          // Only first two steps active
+        } else if (order.status === "Processing") {
+          // Only first two steps active
+        } else if (order.status === "Dispatched") {
+          step3.classList.add("active");
+        } else if (order.status === "Out for Delivery") {
+          step3.classList.add("active");
+          step4.classList.add("active");
+        } else if (order.status === "Delivered") {
+          step3.classList.add("active");
+          step4.classList.add("active");
+          step5.classList.add("active");
+        }
+
+        // Update tracking details
+        const trackingDetails = document.getElementById("tracking-details");
+        trackingDetails.innerHTML = `
+                <div style="background-color: rgba(58, 134, 255, 0.05); padding: 20px; border-radius: var(--border-radius); margin-top: 20px;">
+                    <h4>Order Details</h4>
+                    <p><strong>Order ID:</strong> MS${order.id
+                      .toString()
+                      .padStart(5, "0")}</p>
+                    <p><strong>Medicine:</strong> ${order.medicine}</p>
+                    <p><strong>Pharmacy:</strong> ${order.pharmacy}</p>
+                    <p><strong>Order Date:</strong> ${order.date}</p>
+                    <p><strong>Status:</strong> ${order.status}</p>
+                    <p><strong>Quantity:</strong> ${order.quantity}</p>
+                    <p><strong>Amount Paid:</strong> ${order.price}</p>
+                    <p><strong>Estimated Delivery:</strong> Within 1 hour</p>
+                    <p><strong>Delivery Address:</strong> ${
+                      currentUser
+                        ? currentUser.address || "123 Health Street, Mumbai"
+                        : "Not available"
+                    }</p>
+                </div>
+            `;
+
+        // Scroll to tracking
+        trackingContainer.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+        });
+      }
+
+      // Initialize the page with some default content
+      window.addEventListener("DOMContentLoaded", () => {
+        // Render initial medicine results (empty state)
+        medicineResults.innerHTML = `
+                <div style="text-align: center; padding: 40px; background-color: white; border-radius: var(--border-radius);">
+                    <i class="fas fa-search" style="font-size: 3rem; color: var(--gray); margin-bottom: 20px;"></i>
+                    <h3>Search for Medicines</h3>
+                    <p>Enter a medicine name in the search bar above to find and compare prices in ₹ from Indian pharmacies</p>
+                    <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+                        <span style="background-color: #f0f8ff; padding: 8px 15px; border-radius: 20px; font-size: 0.9rem;">Popular: Dolo 650</span>
+                        <span style="background-color: #f0f8ff; padding: 8px 15px; border-radius: 20px; font-size: 0.9rem;">Popular: Cetirizine</span>
+                        <span style="background-color: #f0f8ff; padding: 8px 15px; border-radius: 20px; font-size: 0.9rem;">Popular: Azithromycin</span>
+                        <span style="background-color: #f0f8ff; padding: 8px 15px; border-radius: 20px; font-size: 0.9rem;">Popular: Liv 52</span>
+                    </div>
+                </div>
+            `;
+
+        // Initialize prescriptions list
+        renderPrescriptions();
+
+        // Initialize orders list
+        renderOrders();
+      });
+    </script>
+  </body>
+</html>
